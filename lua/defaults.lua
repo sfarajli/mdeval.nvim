@@ -4,7 +4,8 @@ local lang_conf = {}
 lang_conf["markdown"] = { "```", "```" }
 lang_conf["vimwiki"] = { "{{{", "}}}" }
 lang_conf["norg"] = { "@code", "@end" }
-lang_conf["org"] = { "#+BEGIN_SRC", "#+END_SRC" }
+lang_conf["org"] = { "#+begin_src", "#+end_src" }
+lang_conf["python"] = { "# %%", "##" }
 lang_conf["markdown.pandoc"] = { "```", "```" }
 
 M.lang_conf = lang_conf
@@ -13,7 +14,7 @@ M.require_confirmation = true
 M.allowed_file_types = {}
 M.exec_timeout = -1
 M.tmp_build_dir = "/tmp/mdeval/"
-M.results_label = "*Results:*"
+M.results_label = "*RESULT*"
 M.eval_options = {
   bash = {
     command = { "bash" },
@@ -22,7 +23,7 @@ M.eval_options = {
     extension = "sh",
   },
   c = {
-    command = { "clang" },
+    command = { "gcc" },
     language_code = "c",
     exec_type = "compiled",
     extension = "c",
@@ -58,7 +59,7 @@ M.eval_options = {
     extension = "ml",
   },
   python = {
-    command = { "python3" },
+    command = { "skernelc -n -f" },
     language_code = { "python", "py" },
     exec_type = "interpreted",
     extension = "py",
